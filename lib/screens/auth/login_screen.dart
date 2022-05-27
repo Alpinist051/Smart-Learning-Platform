@@ -81,7 +81,8 @@ class _LoginScreenState extends State<LoginScreen> {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 TextButton(
-                  onPressed: () {},
+                  onPressed: () =>
+                      Navigator.pushNamed(context, '/forgetPassword'),
                   child: const Text(
                     'Forget password?',
                     style: TextStyle(color: Colors.black),
@@ -100,7 +101,7 @@ class _LoginScreenState extends State<LoginScreen> {
               children: [
                 const Text('Don\'t have an account?'),
                 TextButton(
-                  onPressed: () {},
+                  onPressed: () => Navigator.pushNamed(context, '/register'),
                   child: Text(
                     'Sign up',
                     style: TextStyle(color: Theme.of(context).primaryColor),
