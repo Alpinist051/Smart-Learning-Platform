@@ -1,20 +1,14 @@
 import 'package:edutiv/model/course/course_viewmodel.dart';
 import 'package:edutiv/model/profile/profile_viewmodel.dart';
+import 'package:edutiv/screens/course/my_course_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../model/course/course_model.dart';
-import '../screens/course/learning_course_screen.dart';
-
 class EnrollBottomBar extends StatelessWidget {
-  const EnrollBottomBar({
-    Key? key,
-  }) : super(key: key);
+  const EnrollBottomBar({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    final courseDetail =
-        ModalRoute.of(context)!.settings.arguments as CourseModel;
     final course = Provider.of<CourseViewModel>(context);
     final user = Provider.of<ProfileViewModel>(context);
     return Container(
@@ -33,15 +27,18 @@ class EnrollBottomBar extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         child: ElevatedButton(
           onPressed: () async {
-            await course.enrollCourse(user.userData.id!, courseDetail.id!);
+            await course.enrollCourse(user.userData.id!, course.courseData.id!);
             await Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => LearningCourseScreen(
-                  courseId: courseDetail,
-                  initURL: courseDetail.sections?[0].materials?[0].url,
-                ),
+                builder: (context) => const MyCourseScreen(),
               ),
+              // MaterialPageRoute(
+              //   builder: (context) => LearningCourseScreen(
+              //     courseId: course.courseData,
+              //     initURL: course.courseData.sections?[0].materials?[0].url,
+              //   ),
+              // ),
             );
           },
           child: const Text('ENROLL COURSE'),
